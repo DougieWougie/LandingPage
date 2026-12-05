@@ -9,16 +9,16 @@ const TYPE_SPEED = 60;
 
 export function BlogCta() {
   const { ref, inView } = useInView({ threshold: 0.5 });
-  const [charCount, setCharCount] = useState(0);
+  const [charCount, setCharCount] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? FULL_TEXT.length
+      : 0
+  );
 
   useEffect(() => {
     if (!inView) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional: skip animation entirely
-      setCharCount(FULL_TEXT.length);
-      return;
-    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const interval = setInterval(() => {
       setCharCount((prev) => {
@@ -46,7 +46,7 @@ export function BlogCta() {
       target="_blank"
       rel="noopener noreferrer"
       className="blog-cta"
-      aria-label="Read my blog"
+      aria-label="Read my blog at blog.dougals.me"
     >
       <span className="blog-cta__arrow" aria-hidden="true">▶</span>
       <span className="blog-cta__prompt" aria-hidden="true">$</span>
@@ -58,6 +58,7 @@ export function BlogCta() {
         </span>
       </span>
       <span className="blog-cta__cursor" aria-hidden="true" />
+      <span className="blog-cta__ext" aria-hidden="true">↗</span>
     </a>
   );
 }

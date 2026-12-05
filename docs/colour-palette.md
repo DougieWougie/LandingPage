@@ -43,8 +43,13 @@ the accent.
 | Secondary text | `--text-secondary` | `#4A4A5A` |
 | Muted text (captions, meta) | `--text-muted` | `#7A7A8A` |
 | Border | `--border` | `rgba(26, 26, 46, 0.1)` |
+| Strong border | `--border-strong` | `rgba(26, 26, 46, 0.22)` |
+| Blueprint grid line | `--grid-line` | `rgba(26, 26, 46, 0.045)` |
 | Shadow | `--shadow` | `rgba(26, 26, 46, 0.08)` |
 | Strong shadow (hover) | `--shadow-strong` | `rgba(26, 26, 46, 0.15)` |
+| Terminal panel background | `--terminal-bg` | `#151526` |
+| Terminal panel border | `--terminal-border` | `color-mix(in oklab, var(--gold) 38%, transparent)` |
+| Portrait frame backdrop | `--portrait-backdrop` | `linear-gradient(145deg, color-mix(in oklab, var(--gold) 32%, var(--bg-secondary)), color-mix(in oklab, var(--terracotta) 22%, var(--bg-secondary)))` |
 | Accent: gold | `--gold` | `#D4A843` |
 | Accent: olive | `--olive` | `#6B7D3A` |
 | Accent: terracotta | `--terracotta` | `#C47A52` |
@@ -64,8 +69,13 @@ the accent.
 | Secondary text | `--text-secondary` | `#C0BDB5` |
 | Muted text | `--text-muted` | `#8A8898` |
 | Border | `--border` | `rgba(240, 235, 225, 0.1)` |
+| Strong border | `--border-strong` | `rgba(240, 235, 225, 0.22)` |
+| Blueprint grid line | `--grid-line` | `rgba(240, 235, 225, 0.05)` |
 | Shadow | `--shadow` | `rgba(0, 0, 0, 0.2)` |
 | Strong shadow (hover) | `--shadow-strong` | `rgba(0, 0, 0, 0.4)` |
+| Terminal panel background | `--terminal-bg` | `#111120` |
+| Terminal panel border | `--terminal-border` | `color-mix(in oklab, var(--gold) 35%, transparent)` |
+| Portrait frame backdrop | `--portrait-backdrop` | `linear-gradient(145deg, #D9C386, #C99774)` |
 | Accent: gold | `--gold` | `#E8C76A` |
 | Accent: olive | `--olive` | `#8FA04E` |
 | Accent: terracotta | `--terracotta` | `#D9956F` |
@@ -79,8 +89,8 @@ colour (`#1A1A2E`), and the dark mode text is the light secondary background (`#
 
 ## Gradients
 
-- **Name highlight** (text): `linear-gradient(135deg, var(--gold), var(--terracotta))`
-- **Portrait backdrop**: `linear-gradient(135deg, var(--gold), var(--olive), var(--terracotta))`
+- **Hero surname**: `--gold-text` (passes WCAG AA in both light and dark modes)
+- **Portrait frame backdrop**: `--portrait-backdrop` (warm matte gold-to-terracotta tint so the portrait's dark ink outlines stay crisp in both themes)
 
 ## Terminal panel (blog call-to-action)
 
@@ -137,8 +147,7 @@ The `-text` shades score 4.6 or higher on every light background, including
 text; `#82631E` is the natural link colour. Keep the base accents for fills, borders and
 highlights (dark text `#1A1A2E` on a gold fill scores 7.7).
 
-The large gradient on the hero name (gold to terracotta) is still below 3:1 in light mode.
-It's left as it is because it's a decorative display heading.
+The hero surname now uses `--gold-text` (`#82631E` in light mode, `#E8C76A` in dark mode), passing WCAG AA contrast in both themes.
 
 ## Copy-paste CSS
 

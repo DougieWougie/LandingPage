@@ -1,16 +1,17 @@
 .blog-cta {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-top: var(--space-lg);
-  padding: 14px 24px;
-  background: #1a1a2e;
-  border: 1px solid rgba(212, 168, 67, 0.3);
+  gap: clamp(7px, 2vw, 10px);
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.65rem clamp(0.85rem, 3vw, 1.15rem);
+  background: var(--terminal-bg);
+  border: 1px solid var(--terminal-border);
   border-radius: var(--radius-sm);
-  font-family: 'Courier New', monospace;
-  font-size: 15px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 3.6vw, 0.9rem);
   line-height: 1;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
   cursor: pointer;
 }
 
@@ -18,13 +19,15 @@
   border-color: var(--gold);
 }
 
-[data-theme="dark"] .blog-cta {
-  background: rgba(255, 255, 255, 0.05);
+@media (prefers-reduced-motion: no-preference) {
+  .blog-cta:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .blog-cta__arrow {
   color: #27c93f;
-  font-size: 13px;
+  font-size: 0.75rem;
 }
 
 .blog-cta__prompt {
@@ -49,32 +52,42 @@
 }
 
 .blog-cta__command {
-  color: #e0e0e0;
+  color: #f0ebe1;
 }
 
 .blog-cta__url {
-  color: var(--gold);
+  color: #e8c76a;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(212, 168, 67, 0.4);
+  text-decoration-color: rgba(232, 199, 106, 0.45);
 }
 
 .blog-cta__cursor {
   display: inline-block;
   width: 2px;
-  height: 18px;
-  background: var(--gold);
+  height: 16px;
+  background: #e8c76a;
   vertical-align: text-bottom;
-  animation: blog-cta-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blog-cta__cursor {
+    animation: blog-cta-blink 1s step-end infinite;
+  }
+}
+
+.blog-cta__ext {
+  color: #9e9bae;
+  font-size: 0.85rem;
+  margin-left: 2px;
+  transition: color var(--transition-fast);
+}
+
+.blog-cta:hover .blog-cta__ext {
+  color: #e8c76a;
 }
 
 @keyframes blog-cta-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blog-cta__cursor {
-    animation: none;
-  }
 }

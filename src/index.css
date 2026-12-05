@@ -32,7 +32,7 @@
   --olive-text: #4F5D2A;
   --terracotta-text: #9A5835;
 
-  /* Text on a solid accent fill (buttons): dark in both themes, as the fills stay light */
+  /* Text on a solid accent fill (buttons, selection): dark in both themes */
   --on-accent: #1A1A2E;
 
   /* Light mode (default) */
@@ -43,8 +43,21 @@
   --text-secondary: #4A4A5A;
   --text-muted: #7A7A8A;
   --border: rgba(26, 26, 46, 0.1);
+  --border-strong: rgba(26, 26, 46, 0.22);
+  --grid-line: rgba(26, 26, 46, 0.045);
   --shadow: rgba(26, 26, 46, 0.08);
   --shadow-strong: rgba(26, 26, 46, 0.15);
+  --terminal-bg: #151526;
+  --terminal-border: color-mix(in oklab, var(--gold) 38%, transparent);
+  --portrait-backdrop: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--gold) 32%, var(--bg-secondary)),
+    color-mix(in oklab, var(--terracotta) 22%, var(--bg-secondary))
+  );
+
+  /* Layout */
+  --max-width: 1020px;
+  --page-gutter: clamp(1.125rem, 4.5vw, 2rem);
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -59,6 +72,7 @@
   /* Typography */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
 
   /* Transitions */
   --transition-fast: 150ms ease;
@@ -82,8 +96,14 @@
   --text-secondary: #C0BDB5;
   --text-muted: #8A8898;
   --border: rgba(240, 235, 225, 0.1);
+  --border-strong: rgba(240, 235, 225, 0.22);
+  --grid-line: rgba(240, 235, 225, 0.05);
   --shadow: rgba(0, 0, 0, 0.2);
   --shadow-strong: rgba(0, 0, 0, 0.4);
+  --terminal-bg: #111120;
+  --terminal-border: color-mix(in oklab, var(--gold) 35%, transparent);
+  /* Warm matte backdrop keeps the portrait's dark ink outlines crisp in dark mode */
+  --portrait-backdrop: linear-gradient(145deg, #D9C386, #C99774);
   --gold: #E8C76A;
   --olive: #8FA04E;
   --terracotta: #D9956F;
@@ -104,8 +124,17 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  scrollbar-color: var(--gold-text) var(--bg-secondary);
+  accent-color: var(--gold-text);
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -114,7 +143,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   transition: background-color var(--transition-slow), color var(--transition-slow);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -134,34 +163,70 @@ img {
   display: block;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--gold);
-  border-radius: var(--radius-full);
-}
-
 ::selection {
   background: var(--gold);
-  color: var(--text-primary);
+  color: var(--on-accent);
 }
 
-/* Respect the OS reduced-motion preference: keep end states, drop the motion.
-   Scroll-in elements still reach their --visible state, they just snap there. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
+:focus-visible {
+  outline: 2px solid var(--gold-text);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: var(--space-md);
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--gold);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+/* Shared editorial section header */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.section-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
